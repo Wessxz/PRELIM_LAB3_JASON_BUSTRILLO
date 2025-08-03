@@ -1,0 +1,48 @@
+﻿@model List<PRELIM_LAB3_Bustrillo.Models.ViewModels.BorrowerViewModel>
+
+@{
+    ViewData["Title"] = "Borrowers and Their Books";
+}
+
+<h2 class="text-center mt-4">@ViewData["Title"]</h2>
+<hr />
+
+@foreach (var user in Model)
+{
+    <div class="mb-5">
+        <h4><strong>User:</strong> @user.Username (@user.Email)</h4>
+
+        @if (user.BorrowedBooks != null && user.BorrowedBooks.Any())
+        {
+            <table class="table table-bordered table-striped mt-3">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Borrowed Date</th>
+                        <th>Return Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var book in user.BorrowedBooks)
+                    {
+                        <tr>
+                            <td>@book.Title</td>
+                            <td>@book.AuthorName</td>
+                            <td>@(book.BorrowedDate?.ToString("MMM dd, yyyy") ?? "-")</td>
+                            <td>@(book.ReturnDate?.ToString("MMM dd, yyyy") ?? "-")</td>
+                            <td>@book.Status</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p><em>No books borrowed.</em></p>
+        }
+
+        <hr />
+    </div>
+}

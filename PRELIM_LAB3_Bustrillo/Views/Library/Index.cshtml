@@ -1,0 +1,67 @@
+﻿@model List<PRELIM_LAB3_Bustrillo.Models.ViewModels.BookViewModel>
+
+@{
+    ViewData["Title"] = "Library Book List";
+}
+
+<style>
+    .badge-soft-success {
+        color: green; /* Green text */
+    }
+
+    .badge-soft-danger {
+        color: red; /* Red text */
+    }
+</style>
+
+<div class="container mt-5">
+    <h2 class="text-center elegant-title">@ViewData["Title"]</h2>
+
+    <div class="table-responsive elegant-table">
+        <table class="table table-bordered table-hover">
+            <thead class="text-center">
+                <tr>
+                    <th>Book ID</th>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Genre</th>
+                    <th>ISBN</th>
+                    <th>Availability</th>
+                    <th>Borrower</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var book in Model)
+                {
+                    <tr class="text-center">
+                        <td>@book.BookId</td>
+                        <td class="text-start">@book.Title</td>
+                        <td>@book.AuthorName</td>
+                        <td>@book.Genre</td>
+                        <td>@book.ISBN</td>
+                        <td>
+                            @if (book.Availability == "Available")
+                            {
+                                <span class="badge badge-soft-success">Available</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-soft-danger">Borrowed</span>
+                            }
+                        </td>
+                        <td>
+                            @if (book.BorrowerName != "None")
+                            {
+                                <span>@book.BorrowerName</span>
+                            }
+                            else
+                            {
+                                <span class="text-muted">—</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
